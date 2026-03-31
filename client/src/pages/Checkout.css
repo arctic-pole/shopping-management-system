@@ -1,0 +1,253 @@
+/* ============================================
+   Checkout & Bill Styles
+   ============================================ */
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.checkout-items {
+  padding: var(--space-xl) !important;
+}
+
+.checkout-items:hover,
+.checkout-summary:hover {
+  transform: none;
+}
+
+.checkout-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.checkout-item:last-child {
+  border-bottom: none;
+}
+
+.checkout-item-img {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.checkout-item-info {
+  flex: 1;
+}
+
+.checkout-item-info h4 {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.checkout-item-info p {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.checkout-item-total {
+  font-weight: 700;
+  color: var(--accent-secondary);
+}
+
+.checkout-summary {
+  position: sticky;
+  top: 86px;
+  padding: var(--space-xl) !important;
+}
+
+/* Bill Receipt */
+.bill-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.bill-card {
+  padding: var(--space-2xl) !important;
+  text-align: center;
+}
+
+.bill-card:hover {
+  transform: none;
+}
+
+.bill-success {
+  margin-bottom: var(--space-xl);
+}
+
+.success-icon {
+  color: var(--accent-success);
+  margin-bottom: var(--space-md);
+  animation: popIn 0.5s ease-out;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.bill-title {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-xs);
+}
+
+.bill-order-id {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.bill-section {
+  text-align: left;
+  margin-bottom: var(--space-lg);
+}
+
+.bill-section-title {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--space-md);
+}
+
+.bill-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.bill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bill-item:last-child {
+  border-bottom: none;
+}
+
+.bill-item-info {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.bill-item-name {
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+}
+
+.bill-item-qty {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.bill-item-price {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.bill-totals {
+  border-top: 2px solid var(--border-default);
+  padding-top: var(--space-lg);
+}
+
+.bill-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-sm) 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.bill-grand-total {
+  border-top: 2px solid var(--border-strong);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-md);
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  color: var(--accent-success);
+}
+
+.bill-date {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  margin-bottom: var(--space-xl);
+}
+
+.bill-actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-summary {
+    position: static;
+  }
+}
+
+/* Print Styles */
+@media print {
+  /* Hide unnecessary elements */
+  .navbar, .bill-actions {
+    display: none !important;
+  }
+
+  /* Reset layout for printing */
+  .page-wrapper {
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .glass-card {
+    background: white !important;
+    box-shadow: none !important;
+    border: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .bill-container {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .bill-card {
+    padding: 0 !important;
+  }
+
+  /* Ensure text is readable */
+  body {
+    color: black !important;
+  }
+
+  .bill-title {
+    color: black !important;
+    -webkit-text-fill-color: black !important;
+  }
+
+  .bill-grand-total {
+    color: black !important;
+  }
+}

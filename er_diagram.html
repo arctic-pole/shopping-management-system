@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ER Diagram</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+    <style>
+        body { background: white; margin: 0; padding: 20px; display: flex; justify-content: center; }
+        .mermaid { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="mermaid">
+        erDiagram
+            USERS {
+                int user_id PK
+                string name
+                string email UK
+                string password
+                enum role
+                timestamp created_at
+            }
+
+            PRODUCTS {
+                int product_id PK
+                string name
+                text description
+                decimal price
+                int stock
+                string category
+                string image_url
+                timestamp created_at
+            }
+
+            CART {
+                int cart_id PK
+                int user_id FK
+                int product_id FK
+                int quantity
+                timestamp added_at
+            }
+
+            ORDERS {
+                int order_id PK
+                int user_id FK
+                decimal total_amount
+                decimal tax_amount
+                timestamp order_date
+            }
+
+            ORDER_ITEMS {
+                int id PK
+                int order_id FK
+                int product_id FK
+                int quantity
+                decimal price
+            }
+
+            USERS ||--o{ CART : "has items in"
+            USERS ||--o{ ORDERS : "places"
+            PRODUCTS ||--o{ CART : "added to"
+            PRODUCTS ||--o{ ORDER_ITEMS : "included in"
+            ORDERS ||--|{ ORDER_ITEMS : "contains"
+    </div>
+</body>
+</html>
